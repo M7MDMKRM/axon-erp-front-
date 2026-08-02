@@ -1,26 +1,122 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-bg2: var(--bg2);
+  --color-bg3: var(--bg3);
+  --color-red: var(--red);
+  --color-red-hot: var(--red-hot);
+  --color-green: var(--green);
+  --color-yellow: var(--yellow);
+  
+  --font-sans: var(--font-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #0a0a0a;
+  --foreground: #FFFFFF;
+  --bg2: #111111;
+  --bg3: #1a1a1a;
+  
+  --primary: #C2102A;
+  --primary-foreground: #FFFFFF;
+  
+  --card: #111111;
+  --card-foreground: #FFFFFF;
+  
+  --popover: #111111;
+  --popover-foreground: #FFFFFF;
+  
+  --secondary: #1a1a1a;
+  --secondary-foreground: #FFFFFF;
+  
+  --muted: #1a1a1a;
+  --muted-foreground: #888888;
+  
+  --accent: #1a1a1a;
+  --accent-foreground: #FFFFFF;
+  
+  --destructive: #FF2D2D;
+  --destructive-foreground: #FFFFFF;
+  
+  --border: #222222;
+  --input: #222222;
+  --ring: #C2102A;
+  
+  --red: #C2102A;
+  --red-hot: #FF2D2D;
+  --green: #10B981;
+  --yellow: #F59E0B;
+  
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Light Mode overrides ─────────────────────────────────────── */
+.light {
+  --background: #f4f6f9;
+  --foreground: #111827;
+  --bg2: #ffffff;
+  --bg3: #f1f3f6;
+
+  --primary: #C2102A;
+  --primary-foreground: #FFFFFF;
+
+  --card: #ffffff;
+  --card-foreground: #111827;
+
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+
+  --secondary: #f1f3f6;
+  --secondary-foreground: #111827;
+
+  --muted: #f1f3f6;
+  --muted-foreground: #6b7280;
+
+  --accent: #f1f3f6;
+  --accent-foreground: #111827;
+
+  --destructive: #FF2D2D;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+  --ring: #C2102A;
+
+  --red: #C2102A;
+  --red-hot: #e8152e;
+  --green: #059669;
+  --yellow: #d97706;
 }
